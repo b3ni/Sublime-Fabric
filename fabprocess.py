@@ -12,8 +12,12 @@ class ProcessFab(object):
     of here: Sublime Text loads every top-level .py of the package as a
     plugin and reloads them one by one, so a `fabric_wrapper` imported in
     this module ends up being a different, never configured instance.
+
+    `cwd` is the folder the command runs in. Fabric does not change to the
+    fabfile's folder, so without it the task would run in Sublime Text's
+    own working directory (often `/` on macOS).
     """
-    def __init__(self, command, encoding):
+    def __init__(self, command, encoding, cwd=None):
         super(ProcessFab, self).__init__()
         self.command = command
 
@@ -23,7 +27,7 @@ class ProcessFab(object):
         env = dict(os.environ, PYTHONUNBUFFERED='1')
         params = dict(close_fds='posix' in sys.builtin_module_names,
                       stderr=subprocess.STDOUT, stdin=subprocess.PIPE,
-                      stdout=subprocess.PIPE, env=env)
+                      stdout=subprocess.PIPE, env=env, cwd=cwd)
 
         self.popen = subprocess.Popen(query, **params)
 

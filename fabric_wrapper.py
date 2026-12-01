@@ -212,9 +212,12 @@ class FabricWrapper(object):
             if time >= os.stat(fabfile_name).st_mtime:
                 return tasks
 
+        # Run from the fabfile's folder, like `fab` typed in a terminal
+        # there: relative paths in the fabfile depend on it.
         result = subprocess.Popen(
             self.list_command(fabfile_name),
-            stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+            cwd=os.path.dirname(fabfile_name) or None)
 
         stdout, stderr = result.communicate()
         stdout = stdout.decode('utf-8', 'replace')
