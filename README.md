@@ -120,6 +120,8 @@ Set `fab_path` to the full path printed by `which fab` (`where fab` on Windows).
 probably started with a different `PATH` (this is common when it's opened from
 the macOS Dock or the Windows Start menu) and is running another `fab` or
 another Python. Set `fab_path` to the same `fab` you use in the terminal.
+Tasks run from the folder that contains their `fabfile.py`, so relative paths
+in the fabfile are resolved as when you run `fab` from that folder.
 
 **A fabfile is missing from the list.** Its full error is printed in the
 Sublime Text console (**View → Show Console**).
